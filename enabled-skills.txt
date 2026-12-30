@@ -1,0 +1,21 @@
+# Enabled skills synced to Antigravity, Claude Code, Codex, and ~/.agents/skills.
+# Format: <bucket>/<skill-name> (relative to skills/).
+# Edit this list and run ./sync-skills.sh to apply changes.
+
+# Core DevX & docs
+in-progress/perfect-docs
+productivity/writing-for-agents
+productivity/to-questionnaire
+engineering/research
+engineering/pr
+engineering/code-review
+productivity/grill-me
+engineering/domain-modeling
+
+# Workflow & writing
+productivity/handoff
+engineering/to-spec
+engineering/to-tickets
+engineering/prototype
+in-progress/writing-shape
+in-progress/writing-beats

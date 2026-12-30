@@ -1,3 +1,42 @@
+## Using This Fork
+
+This repository is a personal fork of [mattpocock/skills](https://github.com/mattpocock/skills) configured to enable a curated subset of skills across **Antigravity**, **Claude Code**, **Codex**, and `.agents`-compatible tools.
+
+### How it works
+
+- [enabled-skills.txt](./enabled-skills.txt) is the single manifest listing active skills in `<bucket>/<skill-name>` format (relative to `skills/`).
+- [sync-skills.sh](./sync-skills.sh) reads `enabled-skills.txt` and:
+  - Updates `~/.gemini/config/skills.json` for **Antigravity** using per-bucket `include_only` filters (preserving any entries outside this repo).
+  - Symlinks only the enabled skills into `~/.claude/skills`, `~/.codex/skills`, and `~/.agents/skills`, leaving existing directories untouched and pruning symlinks for removed skills.
+
+### Enable, disable, or add skills
+
+1. Edit [enabled-skills.txt](./enabled-skills.txt) to add or remove `<bucket>/<skill-name>` entries.
+2. To add your own skill without colliding with upstream updates, place it in its own bucket (for example `skills/personal/<skill-name>/SKILL.md`) and list `personal/<skill-name>` in `enabled-skills.txt`.
+3. Apply the changes:
+   ```bash
+   ./sync-skills.sh
+   ```
+
+### Updating skills for all agents when you update this repo
+
+- **You edited an already-enabled `SKILL.md` in place:** Nothing to run. Antigravity reads directly from this repo and Claude Code, Codex, and `~/.agents/skills` point here via symlinks, so edits are live immediately (start a new session if an active agent cached the previous skill list).
+- **You added, removed, or renamed a skill (or changed `enabled-skills.txt`):** Run `./sync-skills.sh` to regenerate `~/.gemini/config/skills.json` and update/prune symlinks across all agents.
+- **You pulled updates from `origin` or upstream (`mattpocock/skills`):**
+  ```bash
+  # Sync from your fork
+  git pull
+
+  # Or pull updates from mattpocock/skills
+  git fetch upstream
+  git merge upstream/main   # or: git cherry-pick <sha>
+
+  # Re-sync all agents (safe to run even if only existing skills changed)
+  ./sync-skills.sh
+  ```
+
+---
+
 <p>
   <a href="https://www.aihero.dev/s/skills-newsletter">
     <picture>
