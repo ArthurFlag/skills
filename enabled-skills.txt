@@ -7,7 +7,6 @@ in-progress/perfect-docs
 productivity/writing-for-agents
 productivity/to-questionnaire
 engineering/research
-engineering/pr
 engineering/code-review
 productivity/grill-me
 productivity/grilling
@@ -23,3 +22,5 @@ in-progress/writing-beats
 
 # Personal
 personal/unslop
+personal/technical-writing
+personal/pr
